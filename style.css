@@ -1,0 +1,256 @@
+:root {
+  --text-color: #732E33;
+  --btn-bg: #C0D6EE;
+  --bg-color: #FFFFFF;
+  --shadow-color: rgba(115, 46, 51, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Raleway', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .platform-name, .course-title, .bold-text {
+  font-weight: 800;
+  font-style: italic;
+  margin-top: 0;
+}
+
+.demo-header {
+  background: var(--bg-color);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 15px var(--shadow-color); 
+}
+
+.demo-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.platform-name {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+#role-switcher {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--text-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#role-switcher:hover, #role-switcher:focus {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+}
+
+#role-switcher option {
+  background-color: #FFFFFF;
+  color: var(--text-color);
+  padding: 10px;
+}
+
+#role-switcher option:hover,
+#role-switcher option:focus,
+#role-switcher option:checked {
+  background-color: var(--btn-bg) !important;
+  color: var(--text-color) !important;
+}
+
+.app-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.course-title {
+  font-size: 28px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--btn-bg);
+  padding-bottom: 10px;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.lesson-btn {
+  text-align: left;
+  padding: 15px 25px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--btn-bg);
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.lesson-btn:hover {
+  background: var(--btn-bg);
+}
+
+.lesson-btn.active {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  font-weight: 800;
+  font-style: italic;
+}
+
+.video-wrapper {
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  aspect-ratio: 16/9;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.access-blocked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-color);
+  text-align: center;
+  padding: 20px;
+  background: var(--btn-bg);
+}
+
+.access-blocked h3 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+.access-blocked p {
+  margin: 5px 0;
+  font-weight: 600;
+}
+
+.teacher-dashboard {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-color);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.teacher-dashboard th, 
+.teacher-dashboard td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.teacher-dashboard th:nth-child(2),
+.teacher-dashboard td:nth-child(2) {
+  text-align: center;
+}
+
+.teacher-dashboard th {
+  background: var(--btn-bg);
+  color: var(--text-color);
+  font-weight: 800;
+  font-style: italic;
+}
+
+.teacher-dashboard tr:last-child td {
+  border-bottom: none;
+}
+
+.teacher-dashboard td strong {
+  font-weight: 800;
+}
+
+.status-badge {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: inline-block;
+}
+.status-active { background: var(--btn-bg); color: var(--text-color); }
+.status-none { border: 1px solid var(--text-color); color: var(--text-color); }
+.status-expired { background: var(--text-color); color: var(--bg-color); }
+
+.progress-text {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 4px;
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .demo-container { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .course-title { font-size: 22px; }
+
+  .teacher-dashboard { display: block; border: none; box-shadow: none; background: transparent; }
+  .teacher-dashboard thead { display: none; }
+  .teacher-dashboard tbody, .teacher-dashboard tr, .teacher-dashboard td { display: block; width: 100%; }
+  
+  .teacher-dashboard tr {
+    margin-bottom: 15px;
+    background: var(--bg-color);
+    border: 1px solid #eee;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    padding: 10px 0;
+  }
+  
+  .teacher-dashboard td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f9f5ef;
+    text-align: right;
+    position: relative;
+    padding-left: 45%;
+  }
+  
+  .teacher-dashboard td:last-child { border-bottom: none; }
+  
+  .teacher-dashboard td::before {
+    position: absolute;
+    left: 20px;
+    top: 12px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--text-color);
+  }
+  .teacher-dashboard td:nth-child(1)::before { content: "Ученик"; }
+  .teacher-dashboard td:nth-child(2)::before { content: "Доступ"; }
+  .teacher-dashboard td:nth-child(3)::before { content: "Прогресс"; }
+  
+  .teacher-dashboard td:nth-child(2) { text-align: right; }
+  .status-badge { display: inline-block; }
+}

@@ -1,33 +1,32 @@
 <!doctype html>
 <html lang="ru">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Онлайн-школа · старт практики</title>
-<style>
-  * {box-sizing:border-box}
-  body {margin:0; background:#f9f5ef; color:#292538; font:17px/1.5 system-ui,sans-serif}
-  main {max-width:47rem; margin:clamp(1.2rem,5vh,3.5rem) auto; padding:0 1.25rem}
-  .cover {width:100%; height:auto; display:block; margin:0 0 1.8rem}
-  a {color:#5d3a72; text-underline-offset:.2em}
-  h1 {line-height:1.12; font-size:clamp(2rem,7vw,3rem); margin:.2em 0}
-  small {color:#694069; letter-spacing:.05em}
-  video {width:100%; background:#172e42; border-radius:.6rem; aspect-ratio:16/9}
-</style>
-<main>
-  <img class="cover" src="media/cover.svg" alt="ИнфоДон. Практика 02: продолжить урок">
-  <small>ПРОВЕРКА СТАРТОВЫХ МАТЕРИАЛОВ</small>
-  <h1>Кабинет онлайн-школы</h1>
-  <p>Эта страница нужна для проверки исходных материалов. Включите ролик и попробуйте перемотать его. Сценарии вашего кабинета описаны в <a href="README.md">README.md</a>.</p>
-  <p id="data-status">Учебные данные не загружены. Проверьте, что рядом со страницей есть fixtures.js.</p>
-  <video id="sample" controls playsinline preload="metadata" aria-label="Тестовый ролик без звука"></video>
-</main>
-<script src="fixtures.js"></script>
-<script>
-  if (window.schoolDemo) {
-    const {lessons, students} = window.schoolDemo
-    document.getElementById('data-status').textContent =
-      'Данные на месте: уроков — ' + lessons.length + ', учеников — ' + students.length + '.'
-    document.getElementById('sample').src = lessons[0].video
-  }
-</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет онлайн-школы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,600;1,800&display=swap"
+  rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="demo-header">
+    <div class="demo-container">
+      <span class="platform-name">Платформа «Langua»</span>
+      <div class="demo-controls">
+        <select id="role-switcher">
+          <option value="teacher">Преподаватель</option>
+          <option value="student-a">Ученик: Аня</option>
+          <option value="student-b">Ученик: Борис</option>
+          <option value="student-c">Ученик: Варя</option>
+          <option value="student-d">Ученик: Глеб</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main id="app" class="app-container"></main>
+  <script src="fixtures.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
